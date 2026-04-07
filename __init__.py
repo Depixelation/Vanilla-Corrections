@@ -10,8 +10,8 @@ class VanillaCorrections(Mod):
     def mod_load(self):
         # Iterate over all statements in the game script
         for node in renpy.game.script.all_stmts:
-            # Check if the node is a Say statement
-            if isinstance(node, ast.Say):
+            # Check if the node is a Say statement and belongs to the remy2 file
+            if isinstance(node, ast.Say) and "remy2.rpy" in node.filename:
                 # Target the specific lines in Remy's second date
                 if "endo- or exothermic?" in node.what:
                     node.what = node.what.replace("exothermic", "ectothermic")
